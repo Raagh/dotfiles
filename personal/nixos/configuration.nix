@@ -17,6 +17,7 @@
     ./gaming.nix
     ./user.nix
     ./theme.nix
+    ./wispr-flow.nix
   ];
 
   # Enable networking
@@ -27,20 +28,6 @@
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
-    settings.Policy = {
-      # BlueZ's default reconnect list only contains audio profiles. Include
-      # Bluetooth LE HID so input devices such as the MX Master reconnect
-      # after a dropped link instead of requiring a new pairing.
-      ReconnectUUIDs = builtins.concatStringsSep "," [
-        "00001812-0000-1000-8000-00805f9b34fb" # HID over GATT
-        "00001112-0000-1000-8000-00805f9b34fb"
-        "0000111f-0000-1000-8000-00805f9b34fb"
-        "0000110a-0000-1000-8000-00805f9b34fb"
-        "0000110b-0000-1000-8000-00805f9b34fb"
-      ];
-      ReconnectAttempts = 7;
-      ReconnectIntervals = "1,2,4,8,16,32,64";
-    };
   };
   services.adw-bluetooth.enable = true;
   hardware.keyboard.qmk.enable = true;

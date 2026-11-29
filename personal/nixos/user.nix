@@ -16,6 +16,7 @@
       "wheel"
       "video"
       "audio"
+      "input"
     ];
   };
 

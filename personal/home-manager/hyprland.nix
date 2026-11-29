@@ -237,6 +237,12 @@
         "float on, match:class ^(framework-tool-tui)$"
         "center on, match:class ^(framework-tool-tui)$"
         "size 1100 720, match:class ^(framework-tool-tui)$"
+        # Wispr's status pill draws its own rounded background. Remove the
+        # compositor decorations so it looks like an overlay rather than a
+        # small application window.
+        "border_size 0, match:class ^(wispr-flow)$, match:title ^(Status)$"
+        "no_shadow on, match:class ^(wispr-flow)$, match:title ^(Status)$"
+        "no_blur on, match:class ^(wispr-flow)$, match:title ^(Status)$"
         "suppress_event maximize, match:class .*"
         "no_focus on, match:class ^$, match:title ^$, match:xwayland true, match:float true, match:fullscreen false, match:pin false"
         "no_blur on, match:title ^()$, match:class ^()$"
@@ -274,6 +280,10 @@
 
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1"; # hint Electron apps to use Wayland
+    # Wispr's transparent status pill cannot shape its input region on
+    # Hyprland's native Wayland backend. XWayland restores working controls;
+    # dictation and text injection still use the Wayland/uinput backend.
+    WISPR_USE_X11 = "1";
     HYPRSHOT_DIR = "/home/raagh/Pictures/Screenshots";
     XCURSOR_THEME = "Bibata-Modern-Ice";
     XCURSOR_SIZE = "24";
