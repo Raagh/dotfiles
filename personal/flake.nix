@@ -57,8 +57,6 @@
         };
         modules = [
           nixos-hardware.nixosModules.framework-amd-ai-300-series
-          inputs.autofirma-nix.nixosModules.autofirma
-          inputs.autofirma-nix.nixosModules.configuradorfnmt
           ./nixos/configuration.nix
 
           home-manager.nixosModules.home-manager

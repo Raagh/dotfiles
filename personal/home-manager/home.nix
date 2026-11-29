@@ -17,6 +17,7 @@
     ./swaync.nix
     ./theme.nix
     ./programs.nix
+    ./autofirma.nix
     ./neovim.nix
   ];
 

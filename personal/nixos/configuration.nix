@@ -4,35 +4,10 @@
 
 {
   config,
-  inputs,
   pkgs,
   ...
 }:
 
-let
-  createAutofirmaCert = pkgs.writeShellApplication {
-    name = "create-autofirma-cert";
-    runtimeInputs = [ pkgs.openssl ];
-    text = builtins.readFile "${inputs.autofirma-nix}/nix/autofirma/create-autofirma-cert";
-  };
-
-  installAutofirmaChromeCert = pkgs.writeShellApplication {
-    name = "install-autofirma-chrome-cert";
-    runtimeInputs = [ pkgs.nss.tools ];
-    text = ''
-      nss_db="/home/raagh/.pki/nssdb"
-      mkdir -p "$nss_db"
-
-      if [[ ! -f "$nss_db/cert9.db" ]]; then
-        certutil -N --empty-password -d "sql:$nss_db"
-      fi
-
-      certutil -D -d "sql:$nss_db" -n "AutoFirma ROOT" 2>/dev/null || true
-      certutil -A -d "sql:$nss_db" -n "AutoFirma ROOT" -t "C,," \
-        -i /etc/Autofirma/Autofirma_ROOT.cer
-    '';
-  };
-in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -97,10 +72,6 @@ in
   programs.hyprland.enable = true;
   programs.nix-ld.enable = true;
   programs.dconf.enable = true;
-  programs.autofirma = {
-    enable = true;
-  };
-  programs.configuradorfnmt.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -200,30 +171,6 @@ in
     serviceConfig = {
       Type = "oneshot";
       ExecStart = "${pkgs.framework-tool}/bin/framework_tool --charge-limit 80";
-    };
-  };
-
-  systemd.services.create-autofirma-cert = {
-    description = "Create the local certificate used by AutoFirma";
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${createAutofirmaCert}/bin/create-autofirma-cert /etc/Autofirma";
-      ExecStartPost = "${pkgs.coreutils}/bin/chown raagh:users /etc/Autofirma/autofirma.pfx";
-      RemainAfterExit = true;
-    };
-  };
-
-  systemd.services.autofirma-chrome-cert = {
-    description = "Trust the AutoFirma certificate in Google Chrome";
-    wantedBy = [ "multi-user.target" ];
-    requires = [ "create-autofirma-cert.service" ];
-    after = [ "create-autofirma-cert.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      User = "raagh";
-      ExecStart = "${installAutofirmaChromeCert}/bin/install-autofirma-chrome-cert";
-      RemainAfterExit = true;
     };
   };
 
