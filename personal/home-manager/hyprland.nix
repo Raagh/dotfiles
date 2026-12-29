@@ -32,7 +32,7 @@
       monitor = [
         "DP-11,3440x1440@60,0x0,1,bitdepth,10" # Ultrawide with 10-bit color depth when on DP-11
         "DP-12,3440x1440@60,0x0,1,bitdepth,10" # Ultrawide with 10-bit color depth when on DP-12
-        "eDP-1,2880x1920@120,3440x0,1.5,bitdepth,10" # Laptop screen with 10-bit color depth
+        "eDP-1,2880x1920@120,3440x0,1.6,bitdepth,10" # Laptop screen with 10-bit color depth
         ",preferred,auto,1" # Any other monitors
       ];
 
